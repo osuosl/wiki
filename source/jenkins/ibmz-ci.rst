@@ -21,6 +21,32 @@ The IBM-Z CI cluster consists of the following components:
 
 .. _Marist College: http://www.marist.edu/
 
+.. _ibmz_ci_docker_limits:
+
+Limits on the Docker Worker Nodes
+---------------------------------
+
+The Docker worker nodes refuse any Docker request that asks for more than a normal build container needs, so a job
+cannot take over the node it runs on. A job that makes one of these requests fails with an authorization error from
+Docker.
+
+These are not allowed:
+
+- Privileged containers, and running Docker inside a build
+- Containers that run as root, as a user name, or with no user set. Run them as a numeric non-root user, such as
+  ``10000``
+- Sharing the node's process, network, IPC or UTS namespaces, and adding capabilities, devices or kernel settings
+- Mounting node directories other than the job workspace directories. The shared ``ccache`` volume is the only
+  other volume allowed
+- Building images with ``docker build`` or ``docker buildx``
+- ``docker login``, ``docker push``, ``docker cp`` and ``docker commit``
+
+These work as before:
+
+- Pulling images and running containers as a numeric non-root user
+- Mounting the job workspace directories into the container
+- Using the shared ``ccache`` volume
+
 Creating a Jenkins Job with Docker on IBM-Z CI
 ----------------------------------------------
 
