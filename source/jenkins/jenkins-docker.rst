@@ -94,7 +94,8 @@ Available advanced options include:
 
 .. image:: /_static/images/powerci-build-advanced.png
 
-Use any of these options at your own risk.
+Use any of these options at your own risk. The IBM-Z CI Docker worker nodes refuse some of them, such as privileged
+mode, as described in :ref:`ibmz_ci_docker_limits`.
 
 4. Add a Build Step
 ^^^^^^^^^^^^^^^^^^^
