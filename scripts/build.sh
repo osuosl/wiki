@@ -2,9 +2,9 @@
 set -e
 
 # Enable venv (recreate it if missing or built with a different python)
-if [ ! -x venv/bin/python3.12 ]; then
+if [ ! -x venv/bin/python3.14 ]; then
     rm -rf venv
-    python3.12 -m venv venv
+    python3.14 -m venv venv
 fi
 source venv/bin/activate
 

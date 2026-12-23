@@ -8,9 +8,13 @@ DIR=`dirname $0`/../
 cd $DIR
 
 # Enable venv (recreate it if missing or built with a different python)
-if [ ! -x venv/bin/python3.12 ]; then
+PYTHON=$(command -v python3.14 || command -v python3.13) || {
+    echo "Python 3.13 or newer is required" >&2
+    exit 1
+}
+if [ ! -x "venv/bin/$(basename "$PYTHON")" ]; then
     rm -rf venv
-    python3.12 -m venv venv
+    "$PYTHON" -m venv venv
 fi
 source venv/bin/activate
 

@@ -16,4 +16,5 @@ dependencies manually::
   pip-compile --strip-extras requirements.in            # re-lock after editing requirements.in
   pip-compile --strip-extras --upgrade requirements.in  # upgrade everything
 
-Never edit ``requirements.txt`` by hand.
+Never edit ``requirements.txt`` by hand. Building and re-locking need
+Python 3.13 or newer.
