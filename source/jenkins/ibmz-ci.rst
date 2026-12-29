@@ -33,8 +33,9 @@ Docker.
 These are not allowed:
 
 - Privileged containers, and running Docker inside a build
-- Containers that run as root, as a user name, or with no user set. Run them as a numeric non-root user, such as
-  ``10000``
+- Containers that run as anything but the Jenkins agent's own numeric ``uid:gid``, or with no user set. A Jenkins
+  Docker agent sets this for you; in your own ``docker run`` use ``-u "$(id -u):$(id -g)"``
+- Extra groups (``--group-add``)
 - Sharing the node's process, network, IPC or UTS namespaces, and adding capabilities, devices or kernel settings
 - Mounting node directories other than the job workspace directories. The shared ``ccache`` volume is the only
   other volume allowed
@@ -43,7 +44,7 @@ These are not allowed:
 
 These work as before:
 
-- Pulling images and running containers as a numeric non-root user
+- Pulling images and running containers as the Jenkins agent's ``uid:gid``
 - Mounting the job workspace directories into the container
 - Using the shared ``ccache`` volume
 
